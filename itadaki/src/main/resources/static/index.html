@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Itadaki, votre journal alimentaire : une photo, une estimation, de meilleures habitudes.">
+  <title>Itadaki · Votre assiette, en clair</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css?v=statistiques-moyennes-20261210"><script defer src="/app.js?v=statistiques-moyennes-20261210"></script>
+</head>
+<body>
+<svg class="icon-library" aria-hidden="true"><defs>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 5l1-2h6l1 2h4v15H4V5Z"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C8 2 3 8 6 15c7 5 15-1 14-12ZM4 21l11-12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</defs></svg>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Itadaki, accueil"><span class="brand-icon">i.</span>itadaki<span class="brand-jp">いただき</span></a>
+  <nav aria-label="Navigation principale"><a class="active" href="#journal">Mon journal</a><a href="#suivi">Mon suivi</a><a href="#recettes">Recettes</a><a href="/swagger-ui.html" target="_blank" rel="noopener">API <span aria-hidden="true">↗</span></a></nav>
+  <span id="mode-badge" class="mode-badge">Connexion…</span>
+</header>
+<div id="demo-banner" class="demo-banner" hidden>Mode démo · Identification simulée, références Ciqual consultées pour 100 g.</div>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div><p class="eyebrow"><span></span> UN PETIT GESTE, CHAQUE JOUR</p>
+      <h1 id="hero-title">Votre assiette,<br><em>en clair.</em></h1>
+      <p class="hero-copy">Une photo pour mieux comprendre vos repas.<br>Gardez le fil, à votre rythme.</p>
+      <button class="button primary" data-action="new"><svg><use href="#i-plus"/></svg>Ajouter un repas</button>
+      <p class="hero-note">D’abord une référence pour 100 g, puis votre recette si besoin.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-label">LE BON ÉQUILIBRE<br>COMMENCE PAR LA CURIOSITÉ.</div><div class="plate"><div class="plate-inner"><div class="food greens"><i></i><i></i><i></i><i></i><i></i></div><div class="food rice"></div><div class="food salmon"><i></i><i></i><i></i></div><div class="food tomato"></div><div class="food tomato second"></div></div></div><div class="art-caption">いただきます<span>Apprendre à mieux manger.</span></div></div>
+  </section>
+  <section id="suivi" class="tracking" aria-labelledby="tracking-title">
+    <div class="section-heading"><div><p class="eyebrow">VOTRE VUE D’ENSEMBLE</p><h2 id="tracking-title">Au fil des repas</h2></div><div class="period-controls" aria-label="Période de suivi"><button class="period active" data-days="7" aria-pressed="true">7 jours</button><button class="period" data-days="30" aria-pressed="false">30 jours</button></div></div>
+    <p id="period-label" class="muted">Chargement du suivi…</p>
+    <div class="chart-card"><div class="chart-heading"><span>Énergie déclarée par jour</span><span id="meal-count" class="muted"></span></div><div id="chart" class="chart" role="img" aria-label="Chargement du graphique"></div><p class="chart-footnote">Seules les portions explicitement renseignées sont comptées. Un jour sans portion déclarée ne signifie pas zéro calorie consommée.</p></div>
+    <div class="statistics-heading"><div><h3 id="statistics-label">Moyenne par jour renseigné</h3><p id="statistics-context" class="muted"></p></div><div class="period-controls" role="group" aria-label="Affichage des statistiques"><button type="button" class="period active" data-statistics-mode="average" aria-pressed="true">Moyenne</button><button type="button" class="period" data-statistics-mode="total" aria-pressed="false">Total</button></div></div>
+    <div id="stats" class="stats-grid" aria-live="polite"></div>
+  </section>
+  <section id="journal" aria-labelledby="journal-title">
+    <div class="section-heading"><div><p class="eyebrow">UNE PHOTO, UN SOUVENIR</p><h2 id="journal-title">Votre journal</h2></div><button class="button secondary" data-action="new"><svg><use href="#i-plus"/></svg>Ajouter</button></div>
+    <div id="meals" class="meal-grid" aria-live="polite"><div class="empty-state">Chargement du journal…</div></div>
+    <div id="pagination" class="pagination"></div>
+  </section>
+  <section id="recettes" aria-labelledby="recipes-title"><div class="section-heading"><div><p class="eyebrow">VOS SOURCES, VOS HABITUDES</p><h2 id="recipes-title">Chercher une recette</h2></div></div><p class="muted">Choisissez votre recherche : trouver la recette d’un plat, ou des idées à partir des ingrédients que vous avez.</p><div id="recipe-discovery"></div></section>
+  <aside class="gentle-note"><svg><use href="#i-leaf"/></svg><p><strong>La régularité compte plus que la précision.</strong> La photo identifie le plat ; une source fournit sa composition pour 100 g. Votre recette et vos quantités permettent ensuite d’affiner le résultat.</p></aside>
+</main>
+<footer><a class="brand small" href="/">itadaki<span class="brand-jp">いただき</span></a><span>Un peu plus conscient, un repas à la fois.</span><span>Spring AI · POC</span></footer>
+<dialog id="upload-dialog" class="upload-dialog" aria-labelledby="upload-title">
+  <div class="dialog-heading"><div><p class="eyebrow">À TABLE</p><h2 id="upload-title">Un nouveau repas</h2></div><button class="icon-button" data-close="upload-dialog" aria-label="Fermer"><svg><use href="#i-close"/></svg></button></div>
+  <form id="upload-form">
+    <label id="drop-zone" class="drop-zone"><input id="photo-input" type="file" name="photo" accept="image/jpeg,image/png" required><span id="drop-copy"><svg><use href="#i-camera"/></svg><strong>Choisissez une photo de votre assiette</strong><span>ou déposez-la ici · JPEG, PNG · 8 Mo maximum</span></span><img id="photo-preview" alt="Aperçu de la photo sélectionnée" hidden></label>
+    <p id="file-name" class="muted file-name">Votre photo reste dans ce journal local.</p>
+    <label class="field">Date et heure du repas<input id="eaten-at" name="eatenAt" type="datetime-local" required></label>
+    <p class="form-note" id="analysis-note">Identification du plat, puis consultation du catalogue Ciqual pour 100 g. Aucun poids de portion n’est déduit de la photo.</p>
+    <p class="form-error" id="upload-error" role="alert"></p>
+    <button id="upload-submit" class="button primary full" type="submit"><svg><use href="#i-camera"/></svg>Identifier mon plat</button>
+  </form>
+</dialog>
+<dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+<dialog id="save-recipe-dialog" class="upload-dialog" aria-labelledby="save-recipe-title"><div class="dialog-heading"><div><p class="eyebrow">VALIDATION AVANT SAUVEGARDE</p><h2 id="save-recipe-title">Garder cette recette ?</h2></div><button class="icon-button" data-close="save-recipe-dialog" aria-label="Fermer la confirmation"><svg><use href="#i-close"/></svg></button></div><form id="save-recipe-form"><label class="field">Nom dans votre bibliothèque<input id="save-name" name="name" required maxlength="160"></label><p id="save-provenance" class="form-note"></p><ul id="save-components" class="save-components"></ul><label class="check-field"><input name="confirmed" type="checkbox" required> Je valide les ingrédients, les quantités et la provenance de cette recette.</label><p class="form-note">Cette recette pourra être proposée pour les repas similaires. Une recette identique n’est pas ajoutée deux fois.</p><p id="save-error" class="form-error" role="alert"></p><button class="button primary full" type="submit">Confirmer l’enregistrement</button></form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
