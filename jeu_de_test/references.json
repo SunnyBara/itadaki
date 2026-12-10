@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-12-07",
+  "source": {
+    "name": "Nutrition5k",
+    "authors": "Quin Thames, Arjun Karpur, Wade Norris, Fangting Xia, Liviu Panait, Tobias Weyand, Jack Sim",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2021/html/Thames_Nutrition5k_Towards_Automatic_Nutritional_Understanding_of_Generic_Food_CVPR_2021_paper.html",
+    "repository": "https://github.com/google-research-datasets/Nutrition5k",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "metadataFileSha256": "881df31f27c2343d0ce219964527e0796f6ddadd60701ce6840fa801e8c2a960",
+    "testSplitFileSha256": "560ff0eedb1a2027c21f5da3a4c38a53fa201c87d108e76b11cceaa1d956ac8e"
+  },
+  "selection": "Cinq plats distincts du split officiel de test RGB, sélectionnés avant toute inférence. Contrôles : photo originale disponible, masse et totaux cohérents avec les ingrédients, valeurs non négatives.",
+  "thresholds": {
+    "caloriesKcal": {
+      "relative": 0.25,
+      "absolute": 50
+    },
+    "proteinGrams": {
+      "relative": 0.3,
+      "absolute": 5
+    },
+    "carbohydrateGrams": {
+      "relative": 0.3,
+      "absolute": 5
+    },
+    "fatGrams": {
+      "relative": 0.3,
+      "absolute": 5
+    },
+    "massGrams": {
+      "relative": 0.3,
+      "absolute": 30
+    }
+  },
+  "cases": [
+    {
+      "id": "01",
+      "title": "Poulet grillé en morceaux",
+      "sourceDishId": "dish_1564427406",
+      "officialSplit": "rgb_test",
+      "image": "photos/01.png",
+      "imageSha256": "a6eb9aabb4c4162d892289d189ed49d38d0b650ffd264102ee56c333477d3279",
+      "imageUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1564427406/rgb.png",
+      "metadataUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/metadata/dish_metadata_cafe1.csv",
+      "metadataCsvLine": 1624,
+      "reference": {
+        "caloriesKcal": 305.370026,
+        "massGrams": 135.0,
+        "proteinGrams": 30.51,
+        "carbohydrateGrams": 0.135,
+        "fatGrams": 20.115,
+        "caloriesFromMacrosKcal": 303.615
+      },
+      "ingredients": [
+        {
+          "name": "grilled chicken",
+          "massGrams": 135.0,
+          "caloriesKcal": 305.37,
+          "proteinGrams": 30.51,
+          "carbohydrateGrams": 0.135,
+          "fatGrams": 20.115,
+          "sourceIngredientId": "ingr_0000000105"
+        }
+      ],
+      "recognitionKeywordGroups": [
+        [
+          "poulet",
+          "chicken"
+        ]
+      ],
+      "notes": "Portion simple de poulet. Les assaisonnements ne sont pas détaillés dans cette annotation."
+    },
+    {
+      "id": "02",
+      "title": "Saumon, riz complet et haricots verts",
+      "sourceDishId": "dish_1565898158",
+      "officialSplit": "rgb_test",
+      "image": "photos/02.png",
+      "imageSha256": "ab4eceecc12d57ae08cd89f73a066e8bf9a301acb5a87b7dbeda72b16fb23f8a",
+      "imageUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1565898158/rgb.png",
+      "metadataUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/metadata/dish_metadata_cafe1.csv",
+      "metadataCsvLine": 218,
+      "reference": {
+        "caloriesKcal": 240.425751,
+        "massGrams": 194.0,
+        "proteinGrams": 25.324493,
+        "carbohydrateGrams": 10.249402,
+        "fatGrams": 10.293161,
+        "caloriesFromMacrosKcal": 234.934029
+      },
+      "ingredients": [
+        {
+          "name": "cilantro",
+          "massGrams": 0.971895,
+          "caloriesKcal": 0.22159206,
+          "proteinGrams": 0.02138169,
+          "carbohydrateGrams": 0.035960115,
+          "fatGrams": 0.004859475,
+          "sourceIngredientId": "ingr_0000000523"
+        },
+        {
+          "name": "ginger",
+          "massGrams": 0.485947,
+          "caloriesKcal": 0.3887576,
+          "proteinGrams": 0.008747046,
+          "carbohydrateGrams": 0.08747046,
+          "fatGrams": 0.003887576,
+          "sourceIngredientId": "ingr_0000000540"
+        },
+        {
+          "name": "spinach (raw)",
+          "massGrams": 4.859474,
+          "caloriesKcal": 1.11767902,
+          "proteinGrams": 0.140924746,
+          "carbohydrateGrams": 0.174941064,
+          "fatGrams": 0.019437896,
+          "sourceIngredientId": "ingr_0000000036"
+        },
+        {
+          "name": "jalapenos",
+          "massGrams": 0.971895,
+          "caloriesKcal": 0.28184955,
+          "proteinGrams": 0.008747055,
+          "carbohydrateGrams": 0.063173175,
+          "fatGrams": 0.00388758,
+          "sourceIngredientId": "ingr_0000000448"
+        },
+        {
+          "name": "lemon juice",
+          "massGrams": 0.971895,
+          "caloriesKcal": 0.16522215,
+          "proteinGrams": 0.00388758,
+          "carbohydrateGrams": 0.05442612,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000520"
+        },
+        {
+          "name": "lime",
+          "massGrams": 0.121487,
+          "caloriesKcal": 0.0364461,
+          "proteinGrams": 0.000850409,
+          "carbohydrateGrams": 0.012756135,
+          "fatGrams": 0.000242974,
+          "sourceIngredientId": "ingr_0000000367"
+        },
+        {
+          "name": "salt",
+          "massGrams": 0.242974,
+          "caloriesKcal": 0.0,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000291"
+        },
+        {
+          "name": "onions",
+          "massGrams": 1.94379,
+          "caloriesKcal": 0.777516,
+          "proteinGrams": 0.02138169,
+          "carbohydrateGrams": 0.1749411,
+          "fatGrams": 0.00194379,
+          "sourceIngredientId": "ingr_0000000094"
+        },
+        {
+          "name": "shallots",
+          "massGrams": 2.915684,
+          "caloriesKcal": 0.5831368,
+          "proteinGrams": 0.04373526,
+          "carbohydrateGrams": 0.096217572,
+          "fatGrams": 0.005831368,
+          "sourceIngredientId": "ingr_0000000133"
+        },
+        {
+          "name": "garlic",
+          "massGrams": 2.915684,
+          "caloriesKcal": 4.34436916,
+          "proteinGrams": 0.186603776,
+          "carbohydrateGrams": 0.96217572,
+          "fatGrams": 0.01457842,
+          "sourceIngredientId": "ingr_0000000122"
+        },
+        {
+          "name": "salmon",
+          "massGrams": 97.189484,
+          "caloriesKcal": 172.99728152,
+          "proteinGrams": 23.32547616,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 7.77515872,
+          "sourceIngredientId": "ingr_0000000332"
+        },
+        {
+          "name": "green beans",
+          "massGrams": 58.5,
+          "caloriesKcal": 18.135,
+          "proteinGrams": 1.053,
+          "carbohydrateGrams": 4.095,
+          "fatGrams": 0.0585,
+          "sourceIngredientId": "ingr_0000000043"
+        },
+        {
+          "name": "brown rice",
+          "massGrams": 19.437897,
+          "caloriesKcal": 21.57606567,
+          "proteinGrams": 0.505385322,
+          "carbohydrateGrams": 4.47071631,
+          "fatGrams": 0.174941073,
+          "sourceIngredientId": "ingr_0000000023"
+        },
+        {
+          "name": "olive oil",
+          "massGrams": 2.228921,
+          "caloriesKcal": 19.70366164,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 2.228921,
+          "sourceIngredientId": "ingr_0000000161"
+        },
+        {
+          "name": "chili",
+          "massGrams": 0.242974,
+          "caloriesKcal": 0.0971896,
+          "proteinGrams": 0.004373532,
+          "carbohydrateGrams": 0.021624686,
+          "fatGrams": 0.000971896,
+          "sourceIngredientId": "ingr_0000000203"
+        }
+      ],
+      "recognitionKeywordGroups": [
+        [
+          "saumon",
+          "salmon"
+        ],
+        [
+          "riz",
+          "rice"
+        ],
+        [
+          "haricot",
+          "green bean",
+          "french bean"
+        ]
+      ],
+      "notes": "Assiette composée : sauce et petits ingrédients partiellement masqués."
+    },
+    {
+      "id": "03",
+      "title": "Pâtes au bœuf, champignons et épinards",
+      "sourceDishId": "dish_1563478751",
+      "officialSplit": "rgb_test",
+      "image": "photos/03.png",
+      "imageSha256": "0366e274bbd7c135a371b27c36a83f0819b472f15680fb3daa63867ba3608138",
+      "imageUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1563478751/rgb.png",
+      "metadataUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/metadata/dish_metadata_cafe1.csv",
+      "metadataCsvLine": 863,
+      "reference": {
+        "caloriesKcal": 950.395081,
+        "massGrams": 545.0,
+        "proteinGrams": 74.772202,
+        "carbohydrateGrams": 54.133282,
+        "fatGrams": 45.303986,
+        "caloriesFromMacrosKcal": 923.35781
+      },
+      "ingredients": [
+        {
+          "name": "cream",
+          "massGrams": 9.556165,
+          "caloriesKcal": 32.137382895,
+          "proteinGrams": 0.26757262,
+          "carbohydrateGrams": 0.258016455,
+          "fatGrams": 3.49755639,
+          "sourceIngredientId": "ingr_0000000341"
+        },
+        {
+          "name": "mushroom",
+          "massGrams": 35.835617,
+          "caloriesKcal": 7.88383574,
+          "proteinGrams": 1.110904127,
+          "carbohydrateGrams": 1.182575361,
+          "fatGrams": 0.107506851,
+          "sourceIngredientId": "ingr_0000000046"
+        },
+        {
+          "name": "spinach (raw)",
+          "massGrams": 23.890411,
+          "caloriesKcal": 5.49479453,
+          "proteinGrams": 0.692821919,
+          "carbohydrateGrams": 0.860054796,
+          "fatGrams": 0.095561644,
+          "sourceIngredientId": "ingr_0000000036"
+        },
+        {
+          "name": "olive oil",
+          "massGrams": 1.791781,
+          "caloriesKcal": 15.83934404,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 1.791781,
+          "sourceIngredientId": "ingr_0000000161"
+        },
+        {
+          "name": "pasta",
+          "massGrams": 191.123291,
+          "caloriesKcal": 251.518250956,
+          "proteinGrams": 9.747287841,
+          "carbohydrateGrams": 47.398576168,
+          "fatGrams": 2.102356201,
+          "sourceIngredientId": "ingr_0000000074"
+        },
+        {
+          "name": "beef",
+          "massGrams": 238.904114,
+          "caloriesKcal": 597.260285,
+          "proteinGrams": 62.11506964,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 35.8356171,
+          "sourceIngredientId": "ingr_0000000025"
+        },
+        {
+          "name": "wine",
+          "massGrams": 4.778082,
+          "caloriesKcal": 4.0613697,
+          "proteinGrams": 0.004778082,
+          "carbohydrateGrams": 0.124230132,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000092"
+        },
+        {
+          "name": "garlic",
+          "massGrams": 4.778082,
+          "caloriesKcal": 7.11934218,
+          "proteinGrams": 0.305797248,
+          "carbohydrateGrams": 1.57676706,
+          "fatGrams": 0.02389041,
+          "sourceIngredientId": "ingr_0000000122"
+        },
+        {
+          "name": "sour cream",
+          "massGrams": 9.556165,
+          "caloriesKcal": 18.9212067,
+          "proteinGrams": 0.22934796,
+          "carbohydrateGrams": 0.43958359,
+          "fatGrams": 1.81567135,
+          "sourceIngredientId": "ingr_0000000434"
+        },
+        {
+          "name": "onions",
+          "massGrams": 23.890411,
+          "caloriesKcal": 9.5561644,
+          "proteinGrams": 0.262794521,
+          "carbohydrateGrams": 2.15013699,
+          "fatGrams": 0.023890411,
+          "sourceIngredientId": "ingr_0000000094"
+        },
+        {
+          "name": "thyme",
+          "massGrams": 0.59726,
+          "caloriesKcal": 0.6032326,
+          "proteinGrams": 0.0358356,
+          "carbohydrateGrams": 0.1433424,
+          "fatGrams": 0.01015342,
+          "sourceIngredientId": "ingr_0000000518"
+        },
+        {
+          "name": "salt",
+          "massGrams": 0.29863,
+          "caloriesKcal": 0.0,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000291"
+        }
+      ],
+      "recognitionKeywordGroups": [
+        [
+          "pate",
+          "pasta",
+          "penne",
+          "macaroni"
+        ],
+        [
+          "boeuf",
+          "beef",
+          "steak",
+          "stroganoff"
+        ],
+        [
+          "epinard",
+          "spinach"
+        ]
+      ],
+      "notes": "Plat dense, avec crème et huile : les quantités se déduisent mal de la seule photo."
+    },
+    {
+      "id": "04",
+      "title": "Salade de tofu, pois chiches et crudités",
+      "sourceDishId": "dish_1564689168",
+      "officialSplit": "rgb_test",
+      "image": "photos/04.png",
+      "imageSha256": "9e40bd219321e2ee934fc67f76fcb2afff74e6ff1fc0d984e253d07f6a26edf7",
+      "imageUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1564689168/rgb.png",
+      "metadataUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/metadata/dish_metadata_cafe1.csv",
+      "metadataCsvLine": 2278,
+      "reference": {
+        "caloriesKcal": 352.946991,
+        "massGrams": 339.0,
+        "proteinGrams": 15.081212,
+        "carbohydrateGrams": 17.726831,
+        "fatGrams": 27.541552,
+        "caloriesFromMacrosKcal": 379.10614
+      },
+      "ingredients": [
+        {
+          "name": "lime",
+          "massGrams": 0.746356,
+          "caloriesKcal": 0.2239068,
+          "proteinGrams": 0.005224492,
+          "carbohydrateGrams": 0.07836738,
+          "fatGrams": 0.001492712,
+          "sourceIngredientId": "ingr_0000000367"
+        },
+        {
+          "name": "parsley",
+          "massGrams": 1.398594,
+          "caloriesKcal": 0.518878374,
+          "proteinGrams": 0.040559226,
+          "carbohydrateGrams": 0.089510016,
+          "fatGrams": 0.011188752,
+          "sourceIngredientId": "ingr_0000000524"
+        },
+        {
+          "name": "blueberries",
+          "massGrams": 7.119741,
+          "caloriesKcal": 4.072491852,
+          "proteinGrams": 0.049838187,
+          "carbohydrateGrams": 1.025242704,
+          "fatGrams": 0.021359223,
+          "sourceIngredientId": "ingr_0000000201"
+        },
+        {
+          "name": "vinegar",
+          "massGrams": 4.409371,
+          "caloriesKcal": 0.0,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000189"
+        },
+        {
+          "name": "arugula",
+          "massGrams": 52.130325,
+          "caloriesKcal": 13.03258125,
+          "proteinGrams": 1.35538845,
+          "carbohydrateGrams": 1.928822025,
+          "fatGrams": 0.364912275,
+          "sourceIngredientId": "ingr_0000000515"
+        },
+        {
+          "name": "mustard",
+          "massGrams": 0.355987,
+          "caloriesKcal": 0.218220031,
+          "proteinGrams": 0.013171519,
+          "carbohydrateGrams": 0.02135922,
+          "fatGrams": 0.011747571,
+          "sourceIngredientId": "ingr_0000000126"
+        },
+        {
+          "name": "onions",
+          "massGrams": 2.985423,
+          "caloriesKcal": 1.1941692,
+          "proteinGrams": 0.032839653,
+          "carbohydrateGrams": 0.26868807,
+          "fatGrams": 0.002985423,
+          "sourceIngredientId": "ingr_0000000094"
+        },
+        {
+          "name": "almonds",
+          "massGrams": 1.423948,
+          "caloriesKcal": 8.231843388,
+          "proteinGrams": 0.318964352,
+          "carbohydrateGrams": 0.323236196,
+          "fatGrams": 0.70485426,
+          "sourceIngredientId": "ingr_0000000077"
+        },
+        {
+          "name": "mixed greens",
+          "massGrams": 22.390671,
+          "caloriesKcal": 6.26938788,
+          "proteinGrams": 0.492594762,
+          "carbohydrateGrams": 1.186705563,
+          "fatGrams": 0.089562684,
+          "sourceIngredientId": "ingr_0000000029"
+        },
+        {
+          "name": "carrot",
+          "massGrams": 2.847897,
+          "caloriesKcal": 1.16763777,
+          "proteinGrams": 0.025631073,
+          "carbohydrateGrams": 0.2847897,
+          "fatGrams": 0.005695794,
+          "sourceIngredientId": "ingr_0000000045"
+        },
+        {
+          "name": "salt",
+          "massGrams": 0.811823,
+          "caloriesKcal": 0.0,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000291"
+        },
+        {
+          "name": "pears",
+          "massGrams": 10.426064,
+          "caloriesKcal": 5.963708608,
+          "proteinGrams": 0.041704256,
+          "carbohydrateGrams": 1.584761728,
+          "fatGrams": 0.010426064,
+          "sourceIngredientId": "ingr_0000000213"
+        },
+        {
+          "name": "garlic",
+          "massGrams": 0.521303,
+          "caloriesKcal": 0.77674147,
+          "proteinGrams": 0.033363392,
+          "carbohydrateGrams": 0.17202999,
+          "fatGrams": 0.002606515,
+          "sourceIngredientId": "ingr_0000000122"
+        },
+        {
+          "name": "pepper",
+          "massGrams": 6.442228,
+          "caloriesKcal": 2.5768912,
+          "proteinGrams": 0.12884456,
+          "carbohydrateGrams": 0.599127204,
+          "fatGrams": 0.012884456,
+          "sourceIngredientId": "ingr_0000000312"
+        },
+        {
+          "name": "spinach (raw)",
+          "massGrams": 35.598705,
+          "caloriesKcal": 8.18770215,
+          "proteinGrams": 1.032362445,
+          "carbohydrateGrams": 1.28155338,
+          "fatGrams": 0.14239482,
+          "sourceIngredientId": "ingr_0000000036"
+        },
+        {
+          "name": "tofu",
+          "massGrams": 116.0,
+          "caloriesKcal": 84.68,
+          "proteinGrams": 9.28,
+          "carbohydrateGrams": 2.204,
+          "fatGrams": 5.568,
+          "sourceIngredientId": "ingr_0000000050"
+        },
+        {
+          "name": "lemon juice",
+          "massGrams": 4.170426,
+          "caloriesKcal": 0.70897242,
+          "proteinGrams": 0.016681704,
+          "carbohydrateGrams": 0.233543856,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000520"
+        },
+        {
+          "name": "cucumbers",
+          "massGrams": 7.463557,
+          "caloriesKcal": 0.7463557,
+          "proteinGrams": 0.07463557,
+          "carbohydrateGrams": 0.14927114,
+          "fatGrams": 0.0,
+          "sourceIngredientId": "ingr_0000000031"
+        },
+        {
+          "name": "olive oil",
+          "massGrams": 20.00749,
+          "caloriesKcal": 176.8662116,
+          "proteinGrams": 0.0,
+          "carbohydrateGrams": 0.0,
+          "fatGrams": 20.00749,
+          "sourceIngredientId": "ingr_0000000161"
+        },
+        {
+          "name": "chickpeas",
+          "massGrams": 20.852129,
+          "caloriesKcal": 34.19749156,
+          "proteinGrams": 1.87669161,
+          "carbohydrateGrams": 5.63007483,
+          "fatGrams": 0.542155354,
+          "sourceIngredientId": "ingr_0000000187"
+        },
+        {
+          "name": "cherry tomatoes",
+          "massGrams": 5.970846,
+          "caloriesKcal": 1.07475228,
+          "proteinGrams": 0.053737614,
+          "carbohydrateGrams": 0.232862994,
+          "fatGrams": 0.011941692,
+          "sourceIngredientId": "ingr_0000000471"
+        },
+        {
+          "name": "lettuce",
+          "massGrams": 14.927114,
+          "caloriesKcal": 2.2390671,
+          "proteinGrams": 0.208979596,
+          "carbohydrateGrams": 0.432886306,
+          "fatGrams": 0.029854228,
+          "sourceIngredientId": "ingr_0000000030"
+        }
+      ],
+      "recognitionKeywordGroups": [
+        [
+          "tofu"
+        ],
+        [
+          "pois chiche",
+          "chickpea",
+          "garbanzo"
+        ],
+        [
+          "salade",
+          "salad",
+          "laitue",
+          "lettuce",
+          "roquette",
+          "arugula",
+          "epinard",
+          "spinach"
+        ]
+      ],
+      "notes": "Salade composée : 20 g environ d’huile figurent dans les annotations mais ne sont pas directement mesurables visuellement."
+    },
+    {
+      "id": "05",
+      "title": "Œufs brouillés",
+      "sourceDishId": "dish_1565711453",
+      "officialSplit": "rgb_test",
+      "image": "photos/05.png",
+      "imageSha256": "43989de2279397d603c1256d99dd42e9155218dd20dfb414880ef2017a68c310",
+      "imageUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1565711453/rgb.png",
+      "metadataUrl": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/metadata/dish_metadata_cafe1.csv",
+      "metadataCsvLine": 3933,
+      "reference": {
+        "caloriesKcal": 198.320007,
+        "massGrams": 134.0,
+        "proteinGrams": 13.400001,
+        "carbohydrateGrams": 2.144,
+        "fatGrams": 14.74,
+        "caloriesFromMacrosKcal": 194.836004
+      },
+      "ingredients": [
+        {
+          "name": "scrambled eggs",
+          "massGrams": 134.0,
+          "caloriesKcal": 198.32,
+          "proteinGrams": 13.4,
+          "carbohydrateGrams": 2.144,
+          "fatGrams": 14.74,
+          "sourceIngredientId": "ingr_0000000008"
+        }
+      ],
+      "recognitionKeywordGroups": [
+        [
+          "oeuf",
+          "egg"
+        ]
+      ],
+      "notes": "Portion simple : bon contrôle de la reconnaissance et de la taille de portion."
+    }
+  ]
+}
